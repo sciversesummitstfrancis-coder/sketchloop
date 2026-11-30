@@ -1,0 +1,28 @@
+services:
+  sketchloop:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      VERCEL_API_KEY: ${VERCEL_API_KEY:-}
+      VERCEL_MODEL_FAST: ${VERCEL_MODEL_FAST:-google/gemini-3.5-flash}
+      VERCEL_MODEL_DEEP: ${VERCEL_MODEL_DEEP:-anthropic/claude-sonnet-5.5}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-EXAVITQu4vr4xnSDxMaL}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_MODEL: ${NVIDIA_MODEL:-nvidia/nemotron-3.5-bolt-e4b}
+      NVIDIA_MODEL_FAST: ${NVIDIA_MODEL_FAST:-nvidia/nemotron-3.5-bolt-e4b}
+      NVIDIA_MODEL_DEEP: ${NVIDIA_MODEL_DEEP:-nvidia/nemotron-3.5-bolt-e4b}
+      NVIDIA_BASE_URL: ${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+    volumes:
+      - sketchloop-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sketchloop-data:
