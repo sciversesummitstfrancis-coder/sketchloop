@@ -18,7 +18,7 @@ jobs:
             file: sketchloop-linux-x64.tar.gz
           - os: windows-latest
             command: pwsh -File scripts/package-windows.ps1
-            file: sketchloop-windows-x64.zip
+            file: sketchloop-windows-x64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +28,38 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - run: ${{ matrix.command }}
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:RUNNER_TEMP 'Sketchloop smoke'
+          $setup = Start-Process ./dist/sketchloop-windows-x64.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$app`"" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installer failed ($($setup.ExitCode))." }
+          $env:HOSTNAME = '127.0.0.1'
+          $env:PORT = '3131'
+          $env:DB_PATH = Join-Path $env:RUNNER_TEMP 'sketchloop-smoke.sqlite'
+          $server = Start-Process (Join-Path $app 'node.exe') -ArgumentList server.js -WorkingDirectory $app -PassThru
+          try {
+            for ($attempt = 0; $attempt -lt 20; $attempt++) {
+              try {
+                $response = Invoke-WebRequest http://127.0.0.1:3131/ -TimeoutSec 2
+                if ($response.Content -match 'Sketchloop') { exit 0 }
+              } catch {
+                if ($server.HasExited) { throw }
+              }
+              Start-Sleep -Seconds 1
+            }
+            throw 'Installed Sketchloop did not serve its homepage.'
+          } finally {
+            if (!$server.HasExited) { Stop-Process -Id $server.Id }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.file }}

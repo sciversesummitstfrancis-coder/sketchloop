@@ -12,7 +12,10 @@ $stage = Join-Path ([IO.Path]::GetTempPath()) ('sketchloop-' + [guid]::NewGuid()
 $app = Join-Path $stage 'Sketchloop'
 $dist = Join-Path (Get-Location) 'dist'
 $downloads = Join-Path (Get-Location) 'public/downloads'
-$archive = Join-Path $dist 'sketchloop-windows-x64.zip'
+$installer = 'sketchloop-windows-x64.exe'
+$compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+if (!(Test-Path $compiler)) { throw 'Install Inno Setup 6 before packaging.' }
+$version = (Get-Content package.json -Raw | ConvertFrom-Json).version
 try {
     New-Item -ItemType Directory -Path $app, $dist, $downloads -Force | Out-Null
     # Allowlist runtime files; never copy standalone root environment files.
@@ -25,10 +28,9 @@ try {
     Copy-Item (Get-Command node).Source (Join-Path $app 'node.exe')
     Copy-Item scripts/start-windows.cmd (Join-Path $app 'Start-Sketchloop.cmd')
     Copy-Item .env.example $app
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    if (Test-Path $archive) { Remove-Item -LiteralPath $archive }
-    [IO.Compression.ZipFile]::CreateFromDirectory($stage, $archive)
-    Copy-Item $archive $downloads -Force
+    & $compiler "/DAppSource=$app" "/DAppVersion=$version" "/O$dist" scripts/sketchloop.iss
+    if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed ($LASTEXITCODE)." }
+    Copy-Item (Join-Path $dist $installer) $downloads -Force
 } finally {
     if (Test-Path $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 }

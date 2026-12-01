@@ -29,10 +29,10 @@ export default function DownloadPage() {
         <li>Open <code>http://127.0.0.1:3131/</code> in your browser.</li>
       </ol>
       <h2>Windows (64-bit)</h2>
-      <p><DownloadLink filename="sketchloop-windows-x64.zip" platform="Windows" /></p>
+      <p><DownloadLink filename="sketchloop-windows-x64.exe" platform="Windows" /></p>
       <ol>
-        <li>Extract the ZIP and open the Sketchloop folder.</li>
-        <li>Double-click <code>Start-Sketchloop.cmd</code>.</li>
+        <li>Run the Windows installer.</li>
+        <li>Open Sketchloop from the Start menu.</li>
         <li>Open <code>http://127.0.0.1:3131/</code> in your browser.</li>
       </ol>
       <p>Sample lessons run without a key. For generated lessons, use the included <code>.env.example</code> to set up your own provider in <code>~/.local/share/sketchloop/.env</code> on Linux, or <code>%LOCALAPPDATA%\Sketchloop\.env</code> on Windows.</p>
