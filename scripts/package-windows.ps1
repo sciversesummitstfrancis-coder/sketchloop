@@ -26,7 +26,12 @@ try {
     New-Item -ItemType Directory -Path $public | Out-Null
     Get-ChildItem public -Force | Where-Object Name -NE 'downloads' | Copy-Item -Destination $public -Recurse
     Copy-Item (Get-Command node).Source (Join-Path $app 'node.exe')
-    Copy-Item scripts/start-windows.cmd (Join-Path $app 'Start-Sketchloop.cmd')
+    $electron = node -p 'require("electron")'
+    if ($LASTEXITCODE -ne 0) { throw 'Could not locate Electron.' }
+    $runtime = Join-Path $app 'desktop-runtime'
+    Copy-Item (Split-Path $electron) $runtime -Recurse
+    Rename-Item (Join-Path $runtime 'electron.exe') 'Sketchloop.exe'
+    Copy-Item desktop (Join-Path $runtime 'resources/app') -Recurse
     Copy-Item .env.example $app
     & $compiler "/DAppSource=$app" "/DAppVersion=$version" "/O$dist" scripts/sketchloop.iss
     if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed ($LASTEXITCODE)." }

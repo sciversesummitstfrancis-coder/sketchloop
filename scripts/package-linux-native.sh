@@ -20,26 +20,7 @@ install -m 644 scripts/sketchloop.metainfo.xml "$root/usr/share/metainfo/org.ske
 install -m 644 scripts/sketchloop.svg "$root/usr/share/icons/hicolor/scalable/apps/org.sketchloop.Sketchloop.svg"
 install -m 755 /dev/stdin "$root/usr/bin/sketchloop" <<'EOF'
 #!/bin/sh
-set -eu
-PORT="${PORT:-3131}"
-URL="http://127.0.0.1:$PORT/"
-(
-  sleep 2
-  if command -v google-chrome >/dev/null 2>&1; then
-    google-chrome --app="$URL" >/dev/null 2>&1 &
-  elif command -v google-chrome-stable >/dev/null 2>&1; then
-    google-chrome-stable --app="$URL" >/dev/null 2>&1 &
-  elif command -v chromium-browser >/dev/null 2>&1; then
-    chromium-browser --app="$URL" >/dev/null 2>&1 &
-  elif command -v chromium >/dev/null 2>&1; then
-    chromium --app="$URL" >/dev/null 2>&1 &
-  elif command -v microsoft-edge >/dev/null 2>&1; then
-    microsoft-edge --app="$URL" >/dev/null 2>&1 &
-  else
-    xdg-open "$URL" >/dev/null 2>&1 || true
-  fi
-) &
-exec /opt/sketchloop/Start-Sketchloop.sh "$@"
+exec /opt/sketchloop/Launch-Sketchloop.sh "$@"
 EOF
 if command -v dpkg-deb >/dev/null; then
   cat > "$root/DEBIAN/control" <<EOF
@@ -48,7 +29,7 @@ Version: $version
 Section: education
 Priority: optional
 Architecture: amd64
-Depends: bash, libc6 (>= 2.35), libstdc++6
+Depends: bash, libc6 (>= 2.35), libstdc++6, libgtk-3-0, libnss3, libasound2 | libasound2t64, libgbm1
 Maintainer: Sketchloop <https://github.com/sciversesummitstfrancis-coder/sketchloop>
 Description: Voice-first whiteboard tutor
  Sketchloop runs locally and opens in a web browser.

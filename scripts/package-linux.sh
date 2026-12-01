@@ -21,7 +21,11 @@ find public -mindepth 1 -maxdepth 1 ! -name downloads -exec cp -R -t "$app/publi
 cp "$(command -v node)" "$app/node"
 cp scripts/start-linux.sh "$app/Start-Sketchloop.sh"
 cp .env.example "$app/.env.example"
-chmod +x "$app/Start-Sketchloop.sh"
+electron="$(node -p 'require("electron")')"
+cp -a "$(dirname "$electron")" "$app/desktop-runtime"
+cp -a desktop "$app/desktop-runtime/resources/app"
+cp scripts/launch-linux.sh "$app/Launch-Sketchloop.sh"
+chmod +x "$app/Start-Sketchloop.sh" "$app/Launch-Sketchloop.sh"
 tar -czf dist/sketchloop-linux-x64.tar.gz -C "$stage" Sketchloop
 if [[ "${1:-}" == --native ]]; then
   bash scripts/package-linux-native.sh "$app" "$PWD/dist"

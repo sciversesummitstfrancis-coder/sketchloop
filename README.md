@@ -6,6 +6,9 @@ Sketchloop is an independent project. It is not affiliated with or endorsed by t
 
 ## What is included
 
+- **Desktop app** — install the Windows `.exe`, Fedora `.rpm`, or Debian/Ubuntu `.deb` and open Sketchloop from the app menu. The portable Linux archive starts with `./Launch-Sketchloop.sh`. Electron includes its own browser engine.
+- **No-key tutoring** — sample lessons work immediately. For generated lessons, install and start Ollama, then run `ollama pull qwen2.5:3b` once. Sketchloop detects the model in Settings; generation speed depends on your hardware.
+
 - **Marketing site** — hero with the mode picker (Topic / Exam Prep / Homework), file and URL attach, 11 languages, animated teaching demo, subject gallery with original SVG diagrams, FAQ, CTA, and parents/schools/pricing/terms/privacy/SEO pages.
 - **Lesson workspace** — chat on the left, animated SVG whiteboard on the right, replay button, per-message “show on board”, notes with save, and an end-of-lesson quiz.
 - **Immersive Focus mode** — full-screen whiteboard with Interactive / Lecture tabs, playback speed, mute, share, settings, captions and handwriting toggles, language switch, New Board, Reset Lesson, PNG/HTML board downloads, Resume/Pause, Follow me, voice-enabled chat and a raise-hand shortcut. Lecture mode auto-plays the drawn steps with ElevenLabs narration.

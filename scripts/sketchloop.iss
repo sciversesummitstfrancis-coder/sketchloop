@@ -14,4 +14,7 @@ WizardStyle=modern
 Source: "{#AppSource}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Sketchloop"; Filename: "{app}\Start-Sketchloop.cmd"; WorkingDir: "{app}"
+Name: "{group}\Sketchloop"; Filename: "{app}\desktop-runtime\Sketchloop.exe"; WorkingDir: "{app}"
+
+[Run]
+Filename: "{app}\desktop-runtime\Sketchloop.exe"; Description: "Launch Sketchloop"; Flags: nowait postinstall skipifsilent

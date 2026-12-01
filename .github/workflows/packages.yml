@@ -51,7 +51,9 @@ jobs:
               rpm2cpio "$package" | (cd "$root" && cpio --extract --make-directories --quiet)
             fi
             test -x "$root/usr/bin/sketchloop"
-            grep -q -- '--app=' "$root/usr/bin/sketchloop"
+            test -x "$root/opt/sketchloop/Launch-Sketchloop.sh"
+            test -x "$root/opt/sketchloop/desktop-runtime/electron"
+            test -f "$root/opt/sketchloop/desktop-runtime/resources/app/splash.html"
             test -x "$root/opt/sketchloop/Start-Sketchloop.sh"
             test -f "$root/usr/share/applications/org.sketchloop.Sketchloop.desktop"
             test -f "$root/usr/share/metainfo/org.sketchloop.Sketchloop.metainfo.xml"
@@ -66,6 +68,7 @@ jobs:
           $app = Join-Path $env:RUNNER_TEMP 'Sketchloop smoke'
           $setup = Start-Process ./dist/sketchloop-windows-x64.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$app`"" -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw "Installer failed ($($setup.ExitCode))." }
+          if (!(Test-Path (Join-Path $app 'desktop-runtime/Sketchloop.exe'))) { throw 'Missing Electron launcher.' }
           $env:HOSTNAME = '127.0.0.1'
           $env:PORT = '3131'
           $env:DB_PATH = Join-Path $env:RUNNER_TEMP 'sketchloop-smoke.sqlite'

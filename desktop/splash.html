@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'">
+  <title>Sketchloop — Opening the studio</title>
+  <link rel="stylesheet" href="splash.css">
+</head>
+<body>
+  <main>
+    <div class="copy">
+      <p class="brand"><span></span> Sketchloop</p>
+      <h1>Watch it<br><em>click.</em></h1>
+      <p class="status" role="status">Opening your whiteboard</p>
+      <div class="rail" aria-hidden="true"><i></i></div>
+    </div>
+    <svg viewBox="0 0 620 580" aria-hidden="true">
+      <defs>
+        <linearGradient id="ribbon" x2="75%" y2="100%">
+          <stop stop-color="#063eaa"/><stop offset=".48" stop-color="#6538fa"/><stop offset="1" stop-color="#de52bc"/>
+        </linearGradient>
+        <linearGradient id="coat" x2="90%" y2="100%">
+          <stop stop-color="#996eff"/><stop offset="1" stop-color="#331b76"/>
+        </linearGradient>
+        <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+          <path d="M21 0H0V21" fill="none" stroke="#abc2ff" stroke-opacity=".14"/>
+        </pattern>
+      </defs>
+      <path class="ribbon" d="M550-40C380 75 620 118 531 247S288 434 474 631" fill="none" stroke="url(#ribbon)" stroke-width="99" opacity=".55"/>
+      <path class="ribbon edge" d="M569-40C394 73 637 111 548 255S307 437 490 631" fill="none" stroke="#62ddff" stroke-width="2"/>
+      <g transform="rotate(-6 360 250)">
+        <rect x="164" y="106" width="395" height="310" rx="18" fill="#101b45" stroke="#8099ee" stroke-width="2"/>
+        <rect x="177" y="119" width="369" height="284" rx="11" fill="url(#grid)"/>
+        <path d="M216 344H504M258 372V161" stroke="#7993d0" stroke-width="2"/>
+        <path class="ink violet" pathLength="1" d="M258 344L324 278m-18 3 18-3-3 18"/>
+        <path class="ink teal" pathLength="1" d="M258 344L456 146m-31 6 31-6-6 31"/>
+        <g class="answer" fill="#a0ffe8" font-family="monospace" font-size="23">
+          <text x="350" y="324">v → 3v</text>
+          <path d="M351 335q53 7 100-5" fill="none" stroke="#7cf9da" stroke-width="3"/>
+        </g>
+      </g>
+      <path d="M75 580Q72 485 100 416Q115 375 171 376Q220 383 241 438L267 580Z" fill="url(#coat)"/>
+      <path d="M124 363Q111 351 111 321Q112 286 151 282Q182 280 193 311L207 330L195 336Q194 365 174 369L173 392L137 393L135 371Z" fill="#df9f9e"/>
+      <path d="M114 347Q87 330 98 304Q105 272 144 266Q181 263 194 301Q168 291 148 314L137 345Z" fill="#10132c"/>
+      <g class="arm">
+        <path d="M170 418Q215 415 247 362L277 317" stroke="#a878ff" stroke-width="34" fill="none" stroke-linecap="round"/>
+        <path d="M272 326L294 302" stroke="#df9f9e" stroke-width="19" stroke-linecap="round"/>
+        <path d="M288 307L310 285" stroke="#8efde8" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </main>
+</body>
+</html>
