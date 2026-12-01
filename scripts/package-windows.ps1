@@ -26,6 +26,8 @@ try {
     New-Item -ItemType Directory -Path $public | Out-Null
     Get-ChildItem public -Force | Where-Object Name -NE 'downloads' | Copy-Item -Destination $public -Recurse
     Copy-Item (Get-Command node).Source (Join-Path $app 'node.exe')
+    node node_modules/electron/install.js
+    if ($LASTEXITCODE -ne 0) { throw 'Could not install Electron.' }
     $electron = node -p 'require("electron")'
     if ($LASTEXITCODE -ne 0) { throw 'Could not locate Electron.' }
     $runtime = Join-Path $app 'desktop-runtime'

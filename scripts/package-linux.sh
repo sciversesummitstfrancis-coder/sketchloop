@@ -21,6 +21,7 @@ find public -mindepth 1 -maxdepth 1 ! -name downloads -exec cp -R -t "$app/publi
 cp "$(command -v node)" "$app/node"
 cp scripts/start-linux.sh "$app/Start-Sketchloop.sh"
 cp .env.example "$app/.env.example"
+node node_modules/electron/install.js
 electron="$(node -p 'require("electron")')"
 cp -a "$(dirname "$electron")" "$app/desktop-runtime"
 cp -a desktop "$app/desktop-runtime/resources/app"
