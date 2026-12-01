@@ -23,5 +23,11 @@ cp scripts/start-linux.sh "$app/Start-Sketchloop.sh"
 cp .env.example "$app/.env.example"
 chmod +x "$app/Start-Sketchloop.sh"
 tar -czf dist/sketchloop-linux-x64.tar.gz -C "$stage" Sketchloop
+if [[ "${1:-}" == --native ]]; then
+  bash scripts/package-linux-native.sh "$app" "$PWD/dist"
+fi
 mkdir -p public/downloads
 cp dist/sketchloop-linux-x64.tar.gz public/downloads/
+if [[ "${1:-}" == --native ]]; then
+  cp dist/sketchloop-linux-x64.{deb,rpm} public/downloads/
+fi

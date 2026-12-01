@@ -11,11 +11,12 @@ permissions:
 jobs:
   package:
     strategy:
+      max-parallel: 1
       matrix:
         include:
           - os: ubuntu-22.04
-            command: bash scripts/package-linux.sh
-            file: sketchloop-linux-x64.tar.gz
+            command: bash scripts/package-linux.sh --native
+            file: sketchloop-linux-x64.*
           - os: windows-latest
             command: pwsh -File scripts/package-windows.ps1
             file: sketchloop-windows-x64.exe
@@ -28,6 +29,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -36,6 +39,21 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
       - run: ${{ matrix.command }}
+      - if: runner.os == 'Linux'
+        run: |
+          test "$(dpkg-deb -f dist/sketchloop-linux-x64.deb Package)" = sketchloop
+          test "$(rpm -qp --queryformat '%{NAME}' dist/sketchloop-linux-x64.rpm)" = sketchloop
+          for package in dist/sketchloop-linux-x64.deb dist/sketchloop-linux-x64.rpm; do
+            root="$(mktemp -d)"
+            if [[ "$package" == *.deb ]]; then
+              dpkg-deb --extract "$package" "$root"
+            else
+              rpm2cpio "$package" | (cd "$root" && cpio --extract --make-directories --quiet)
+            fi
+            test -x "$root/usr/bin/sketchloop"
+            test -x "$root/opt/sketchloop/Start-Sketchloop.sh"
+            "$root/opt/sketchloop/node" --version
+          done
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -62,7 +80,7 @@ jobs:
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.file }}
+          name: sketchloop-${{ runner.os }}
           path: dist/${{ matrix.file }}
           if-no-files-found: error
 
