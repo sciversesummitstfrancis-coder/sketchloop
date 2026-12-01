@@ -21,7 +21,7 @@ A dark study hall after class: violet projection light, teal marker light, and a
 | `--rule` | `#463957` | Hairline rules, progress track |
 | Board paper | `#fdfaff` | Whiteboard field, dark text only |
 
-Board ink uses `#5e2bab` violet and `#0d6e5e` teal on paper; both clear 4.5:1. Gradients and glass are not used.
+Board ink uses `#5e2bab` violet and `#0d6e5e` teal on paper; both clear 4.5:1. Contract amendment for the React Bits layer: gradients are permitted only as projection light — the pointer spotlight on compare panels and the glare streak on download rows. No decorative atmospheric gradients, gradient text, or glass surfaces.
 
 ## Type
 
@@ -40,6 +40,21 @@ Board ink uses `#5e2bab` violet and `#0d6e5e` teal on paper; both clear 4.5:1. G
 - Compare: two ruled columns, one quiet and one tinted with the product's accent.
 - Downloads: a ruled list with platform / format / action columns, not a card grid.
 - Focus: 3px teal outline with 4px offset.
+
+## React Bits-inspired interaction layer
+
+Ported to vanilla JS in `docs/reactbits.js` so the static GitHub Pages site needs no React build:
+
+- **Split Text** — hero characters enter with blur and rotation, staggered by index; line two continues the sequence.
+- **Blur Text** — section headings resolve from blur when their section enters view.
+- **Spotlight Card** — the two compare panels carry a soft projection light that follows the pointer.
+- **Glare Hover** — a light streak tracks the pointer across download rows.
+- **Star Border** — a spark travels the outline of the primary action.
+- **Dot Grid** — a quiet violet marker-dot field behind the hero statement, pushed by the pointer with a click shockwave.
+- **Click Spark** — short teal marker sparks burst from clicks.
+- **Magnet** — the replay control eases toward the pointer and settles back.
+
+All are decorative within the study-hall world; none carries product claims or replaces a control. On `prefers-reduced-motion`, canvases and star motion are removed and text renders resolved.
 
 ## Motion
 

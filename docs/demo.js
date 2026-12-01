@@ -158,7 +158,7 @@ function showThrough(step) {
   sceneRoot.querySelectorAll('[data-r]').forEach((element) => {
     element.classList.toggle('shown', Number(element.dataset.r) <= step)
   })
-  lessonFill.style.width = `${((step + 1) / scenes[current].steps.length) * 100}%`
+  lessonFill.style.transform = `scaleX(${(step + 1) / scenes[current].steps.length})`
 }
 
 function stop() {
@@ -187,9 +187,10 @@ function play(subject) {
   lessonDesc.textContent = scene.desc
   caption.textContent = '“Let’s work this one out on the board.”'
   sceneRoot.querySelectorAll('[data-r]').forEach((element) => element.classList.remove('shown'))
-  lessonFill.style.width = '0%'
+  lessonFill.style.transform = 'scaleX(0)'
   if (reducedMotion.matches) {
-    showThrough(scene.steps.length - 1)
+    sceneRoot.querySelectorAll('[data-r]').forEach((element) => element.classList.add('shown'))
+    lessonFill.style.transform = 'scaleX(1)'
     caption.textContent = scene.steps.at(-1)
     return
   }
@@ -211,7 +212,7 @@ reducedMotion.addEventListener('change', () => play(current))
 
 function updateScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight
-  scrollFill.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`
+  scrollFill.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
 }
 window.addEventListener('scroll', updateScroll, { passive: true })
 updateScroll()
