@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
-body { margin: 0; background: #080f2a; color: #f8f5ff; font: 16px system-ui, sans-serif; }
-main { min-height: 100vh; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; overflow: hidden; background: radial-gradient(ellipse at 75% 45%, #172857, transparent 68%); }
+body { margin: 0; background: #080f2a; color: #f8f5ff; font: 16px system-ui, sans-serif; overflow: hidden; }
+main { height: 100vh; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; overflow: hidden; border: 1px solid #364d81; background: radial-gradient(ellipse at 75% 45%, #172857, transparent 68%); }
 .copy { padding: 2rem 0 2rem 11%; position: relative; z-index: 1; animation: rise .7s ease-out both; }
 .brand { display: flex; align-items: center; gap: .65rem; font-weight: 750; font-size: 1.2rem; }
 .brand span { width: 1rem; height: 1rem; border: 3px solid #80f8da; border-radius: 50%; }

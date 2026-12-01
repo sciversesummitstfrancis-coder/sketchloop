@@ -6,6 +6,7 @@ const { createServer } = require('node:net')
 const { setTimeout: delay } = require('node:timers/promises')
 
 let window
+let splash
 let server
 let origin
 let quitting = false
@@ -22,12 +23,30 @@ function availablePort() {
 }
 
 async function start() {
+  splash = new BrowserWindow({
+    width: 720,
+    height: 420,
+    center: true,
+    frame: false,
+    resizable: false,
+    backgroundColor: '#080f2a',
+    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+  })
+  splash.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  splash.webContents.on('will-navigate', (event) => event.preventDefault())
+  splash.on('closed', () => {
+    if (!window?.isVisible()) app.quit()
+  })
+  await splash.loadFile(join(__dirname, 'splash.html'))
+  const intro = delay(2400)
+
   window = new BrowserWindow({
     title: 'Sketchloop',
     width: 1120,
     height: 760,
     minWidth: 620,
     minHeight: 440,
+    show: false,
     backgroundColor: '#080f2a',
     autoHideMenuBar: true,
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
@@ -46,8 +65,6 @@ async function start() {
       && details.mediaTypes[0] === 'audio' && isLocal(details.requestingUrl))
   })
 
-  await window.loadFile(join(__dirname, 'splash.html'))
-  const intro = delay(2400)
   const root = process.env.SKETCHLOOP_RUNTIME_DIR || resolve(process.resourcesPath, '..', '..')
   const state = process.platform === 'win32'
     ? join(process.env.LOCALAPPDATA || app.getPath('appData'), 'Sketchloop')
@@ -81,16 +98,21 @@ async function start() {
     })
   })
   await intro
-  if (!quitting && !window.isDestroyed()) await window.loadURL(origin)
+  if (quitting || window.isDestroyed()) return
+  await window.loadURL(origin)
+  if (quitting || window.isDestroyed()) return
+  window.show()
+  if (!splash.isDestroyed()) splash.close()
 }
 
 if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
   app.on('second-instance', () => {
-    if (!window || window.isDestroyed()) return
-    if (window.isMinimized()) window.restore()
-    window.focus()
+    const active = window?.isVisible() ? window : splash
+    if (!active || active.isDestroyed()) return
+    if (active.isMinimized()) active.restore()
+    active.focus()
   })
   app.on('before-quit', () => {
     quitting = true
