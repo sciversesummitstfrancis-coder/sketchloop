@@ -18,6 +18,12 @@
     </div>
     <svg viewBox="0 0 620 580" aria-hidden="true">
       <defs>
+        <radialGradient id="board-light">
+          <stop stop-color="#304f91"/><stop offset="1" stop-color="#101b45"/>
+        </radialGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#90a5ff" stop-opacity=".42"/><stop offset="1" stop-color="#633aff" stop-opacity="0"/>
+        </linearGradient>
         <linearGradient id="ribbon" x2="75%" y2="100%">
           <stop stop-color="#063eaa"/><stop offset=".48" stop-color="#6538fa"/><stop offset="1" stop-color="#de52bc"/>
         </linearGradient>
@@ -28,6 +34,8 @@
           <path d="M21 0H0V21" fill="none" stroke="#abc2ff" stroke-opacity=".14"/>
         </pattern>
       </defs>
+      <path class="projector" d="M305 0H452L608 530H105Z" fill="url(#beam)"/>
+      <path class="orbit-guide" d="M88 322C97 153 375 43 552 150S505 436 369 471 81 448 88 322Z" fill="none" stroke="#7b8ad7" stroke-dasharray="3 12"/>
       <path class="ribbon" d="M550-40C380 75 620 118 531 247S288 434 474 631" fill="none" stroke="url(#ribbon)" stroke-width="99" opacity=".55"/>
       <path class="ribbon edge" d="M569-40C394 73 637 111 548 255S307 437 490 631" fill="none" stroke="#62ddff" stroke-width="2"/>
       <g class="ripples" fill="none" stroke="#8afce9">
@@ -40,17 +48,25 @@
         <circle cx="474" cy="342" r="4"/><circle cx="571" cy="366" r="6"/>
       </g>
       <g transform="rotate(-6 360 250)">
-        <rect x="164" y="106" width="395" height="310" rx="18" fill="#101b45" stroke="#8099ee" stroke-width="2"/>
+        <rect x="155" y="116" width="395" height="310" rx="18" fill="#050b26"/>
+        <rect x="164" y="106" width="395" height="310" rx="18" fill="url(#board-light)" stroke="#8099ee" stroke-width="2"/>
         <rect x="177" y="119" width="369" height="284" rx="11" fill="url(#grid)"/>
+        <text x="194" y="149" fill="#d0d9ff" font-family="monospace" font-size="14" letter-spacing="2">VECTOR STUDY</text>
+        <path d="M500 129h30v28M192 370v16h22" fill="none" stroke="#ae9aff" stroke-width="2"/>
         <path d="M216 344H504M258 372V161" stroke="#7993d0" stroke-width="2"/>
         <path class="ink violet" pathLength="1" d="M258 344L324 278m-18 3 18-3-3 18"/>
         <path class="ink teal" pathLength="1" d="M258 344L456 146m-31 6 31-6-6 31"/>
+        <circle class="marker-flare" r="5" fill="#e1fff6" opacity="0">
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" begin=".95s" dur=".75s"/>
+          <animateMotion path="M258 344L456 146" begin=".95s" dur=".75s"/>
+        </circle>
         <g class="answer" fill="#a0ffe8" font-family="monospace" font-size="23">
           <text x="350" y="324">v → 3v</text>
           <path d="M351 335q53 7 100-5" fill="none" stroke="#7cf9da" stroke-width="3"/>
         </g>
       </g>
       <path d="M75 580Q72 485 100 416Q115 375 171 376Q220 383 241 438L267 580Z" fill="url(#coat)"/>
+      <path d="M81 548Q81 455 114 417Q128 402 149 396M182 438Q204 480 202 566" fill="none" stroke="#b195ff" stroke-opacity=".45" stroke-width="3"/>
       <path d="M124 363Q111 351 111 321Q112 286 151 282Q182 280 193 311L207 330L195 336Q194 365 174 369L173 392L137 393L135 371Z" fill="#df9f9e"/>
       <path d="M114 347Q87 330 98 304Q105 272 144 266Q181 263 194 301Q168 291 148 314L137 345Z" fill="#10132c"/>
       <g class="arm">
