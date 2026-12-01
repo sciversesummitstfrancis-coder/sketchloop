@@ -29,5 +29,7 @@ fi
 mkdir -p public/downloads
 cp dist/sketchloop-linux-x64.tar.gz public/downloads/
 if [[ "${1:-}" == --native ]]; then
-  cp dist/sketchloop-linux-x64.{deb,rpm} public/downloads/
+  for native in deb rpm; do
+    [[ -f "dist/sketchloop-linux-x64.$native" ]] && cp "dist/sketchloop-linux-x64.$native" public/downloads/
+  done
 fi

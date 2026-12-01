@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Sketchloop
+GenericName=Whiteboard Tutor
+Comment=Voice-first tutor that draws the reasoning
+Exec=sketchloop
+Icon=org.sketchloop.Sketchloop
+Terminal=false
+Categories=Education;
+StartupNotify=true

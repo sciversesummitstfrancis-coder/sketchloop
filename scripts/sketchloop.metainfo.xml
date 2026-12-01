@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.sketchloop.Sketchloop.desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-see-project-documentation</project_license>
+  <name>Sketchloop</name>
+  <summary>Voice-first tutor that draws the reasoning</summary>
+  <description>
+    <p>
+      Sketchloop works through a problem while drawing each step on a whiteboard.
+      Ask by voice or text, watch the calculation and diagram appear together,
+      and check your understanding with a short follow-up question.
+    </p>
+    <p>
+      It runs locally and opens in your browser. Sample lessons need no API key;
+      generated lessons use a provider configured with the included .env.example.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.sketchloop.Sketchloop.desktop</launchable>
+  <url type="homepage">https://sciversesummitstfrancis-coder.github.io/sketchloop/</url>
+  <url type="bugtracker">https://github.com/sciversesummitstfrancis-coder/sketchloop/issues</url>
+  <categories>
+    <category>Education</category>
+  </categories>
+</component>

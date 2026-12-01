@@ -11,13 +11,19 @@ fi
 stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
 root="$stage/root"
-mkdir -p "$root/opt" "$root/usr/bin" "$root/DEBIAN"
+mkdir -p "$root/opt" "$root/usr/bin" "$root/DEBIAN" \
+  "$root/usr/share/applications" "$root/usr/share/metainfo" \
+  "$root/usr/share/icons/hicolor/scalable/apps"
 cp -a "$app" "$root/opt/sketchloop"
+install -m 644 scripts/sketchloop.desktop "$root/usr/share/applications/org.sketchloop.Sketchloop.desktop"
+install -m 644 scripts/sketchloop.metainfo.xml "$root/usr/share/metainfo/org.sketchloop.Sketchloop.metainfo.xml"
+install -m 644 scripts/sketchloop.svg "$root/usr/share/icons/hicolor/scalable/apps/org.sketchloop.Sketchloop.svg"
 install -m 755 /dev/stdin "$root/usr/bin/sketchloop" <<'EOF'
 #!/bin/sh
 exec /opt/sketchloop/Start-Sketchloop.sh "$@"
 EOF
-cat > "$root/DEBIAN/control" <<EOF
+if command -v dpkg-deb >/dev/null; then
+  cat > "$root/DEBIAN/control" <<EOF
 Package: sketchloop
 Version: $version
 Section: education
@@ -28,11 +34,15 @@ Maintainer: Sketchloop <https://github.com/sciversesummitstfrancis-coder/sketchl
 Description: Voice-first whiteboard tutor
  Sketchloop runs locally and opens in a web browser.
 EOF
-dpkg-deb --root-owner-group --build "$root" "$dist/sketchloop-linux-x64.deb"
+  dpkg-deb --root-owner-group --build "$root" "$dist/sketchloop-linux-x64.deb"
+else
+  echo "dpkg-deb not found; skipping .deb (CI builds it on Ubuntu)." >&2
+fi
 
 cat > "$stage/sketchloop.spec" <<EOF
 %global debug_package %{nil}
 %global __os_install_post %{nil}
+%global __requires_exclude ^libc\.musl.*$
 Name: sketchloop
 Version: $version
 Release: 1
@@ -45,13 +55,20 @@ Requires: bash
 Sketchloop runs locally and opens in a web browser.
 
 %install
-mkdir -p "%{buildroot}/opt" "%{buildroot}/usr/bin"
+mkdir -p "%{buildroot}/opt" "%{buildroot}/usr/bin" "%{buildroot}/usr/share/applications" \
+  "%{buildroot}/usr/share/metainfo" "%{buildroot}/usr/share/icons/hicolor/scalable/apps"
 cp -a "$root/opt/sketchloop" "%{buildroot}/opt/"
 cp -a "$root/usr/bin/sketchloop" "%{buildroot}/usr/bin/"
+cp -a "$root/usr/share/applications/." "%{buildroot}/usr/share/applications/"
+cp -a "$root/usr/share/metainfo/." "%{buildroot}/usr/share/metainfo/"
+cp -a "$root/usr/share/icons/." "%{buildroot}/usr/share/icons/"
 
 %files
 /opt/sketchloop
 /usr/bin/sketchloop
+/usr/share/applications/org.sketchloop.Sketchloop.desktop
+/usr/share/metainfo/org.sketchloop.Sketchloop.metainfo.xml
+/usr/share/icons/hicolor/scalable/apps/org.sketchloop.Sketchloop.svg
 EOF
 rpmbuild -bb --define "_topdir $stage/rpm" "$stage/sketchloop.spec"
 cp "$stage/rpm/RPMS/x86_64/sketchloop-$version-1.x86_64.rpm" "$dist/sketchloop-linux-x64.rpm"
