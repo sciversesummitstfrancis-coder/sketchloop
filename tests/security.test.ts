@@ -4,6 +4,8 @@ import { hashPassword, verifyPassword } from '../src/lib/password'
 import { isPrivateAddress } from '../src/lib/url-context'
 import { stripHtml } from '../src/lib/files'
 import { rateLimit } from '../src/lib/rate-limit'
+import { isSameOrigin } from '../src/lib/auth'
+import { NextRequest } from 'next/server'
 import { normalizeTurn } from '../src/lib/ai/normalize'
 
 describe('password hashing', () => {
@@ -53,6 +55,21 @@ describe('turn normalisation', () => {
     )
     expect(turn.usedFallback).toBe(true)
     expect(turn.scene!.steps.length).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('same-origin check', () => {
+  const request = (url: string, origin: string) =>
+    new NextRequest(url, { headers: { origin } })
+
+  it('allows loopback aliases used by the packaged app', () => {
+    expect(isSameOrigin(request('http://localhost:3131/api/lessons', 'http://127.0.0.1:3131'))).toBe(true)
+    expect(isSameOrigin(request('http://127.0.0.1:3131/api/lessons', 'http://localhost:3131'))).toBe(true)
+  })
+
+  it('still rejects other origins and ports', () => {
+    expect(isSameOrigin(request('http://localhost:3131/api/lessons', 'http://evil.example:3131'))).toBe(false)
+    expect(isSameOrigin(request('http://localhost:3131/api/lessons', 'http://localhost:3132'))).toBe(false)
   })
 })
 

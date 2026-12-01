@@ -85,7 +85,15 @@ export function isSameOrigin(request: NextRequest): boolean {
   const origin = request.headers.get('origin')
   if (!origin) return true // non-browser clients (curl, server-to-server)
   try {
-    return new URL(origin).host === new URL(request.url).host
+    const from = new URL(origin)
+    const to = new URL(request.url)
+    if (from.port !== to.port) return false
+    if (from.host === to.host) return true
+    // The packaged app is opened as 127.0.0.1 while Next may normalise the
+    // request host to localhost (or vice versa). Both are the same machine.
+    const loopback = (hostname: string) =>
+      ['localhost', '127.0.0.1', '::1'].includes(hostname.replace(/^\[|\]$/g, ''))
+    return loopback(from.hostname) && loopback(to.hostname)
   } catch {
     return false
   }
