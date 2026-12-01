@@ -30,7 +30,7 @@ async function start() {
     frame: false,
     resizable: false,
     backgroundColor: '#080f2a',
-    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, autoplayPolicy: 'no-user-gesture-required' },
   })
   splash.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   splash.webContents.on('will-navigate', (event) => event.preventDefault())
