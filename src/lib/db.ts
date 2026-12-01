@@ -57,9 +57,15 @@ function openDatabase(): Database.Database {
   const dbPath = process.env.DB_PATH || path.join(process.cwd(), 'data', 'sketchloop.sqlite')
   fs.mkdirSync(path.dirname(dbPath), { recursive: true })
   const database = new Database(dbPath)
-  database.pragma('journal_mode = WAL')
+  // Set the busy timeout before any write pragma: parallel build workers can open
+  // the same database at once, and switching journal mode would otherwise fail.
+  database.pragma('busy_timeout = 10000')
+  try {
+    database.pragma('journal_mode = WAL')
+  } catch (error) {
+    if (!/SQLITE_BUSY|database is locked/i.test(String(error))) throw error
+  }
   database.pragma('foreign_keys = ON')
-  database.pragma('busy_timeout = 5000')
   database.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
