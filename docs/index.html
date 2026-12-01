@@ -3,79 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171126">
-  <meta name="description" content="Download Sketchloop, a voice-first whiteboard tutor for Windows and Linux.">
-  <title>Sketchloop — Watch it click</title>
+  <meta name="theme-color" content="#110d1b">
+  <meta name="description" content="Sketchloop is a voice-first AI tutor that explains any subject by drawing the reasoning step by step.">
+  <title>Sketchloop — watch the reason appear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <script src="demo.js" defer></script>
 </head>
 <body>
-  <header class="nav shell">
-    <a class="brand" href="./"><span aria-hidden="true">✳</span> Sketchloop</a>
-    <nav aria-label="Main navigation">
-      <a href="https://github.com/sciversesummitstfrancis-coder/sketchloop">GitHub ↗</a>
-      <a href="#downloads">Downloads ↓</a>
-    </nav>
-  </header>
-  <main>
+<!--
+THESIS: A voice tutor whose whiteboard reveals the calculation as it happens. The page refuses the standard three-card SaaS grid by letting the board demonstrate first.
+OWN-WORLD: Aubergine study-hall dark, violet projection type, teal marker light, paper-white board fields. Crisp SVG geometry and hairline rules; no gradients or glass.
+STORY: Visitors watch five real subjects get worked on the board, learn the workflow, understand why visible reasoning beats a paragraph, then download.
+FIRST VIEWPORT: A compact nav above a full-bleed projection plane: heading and statement on the left, a paper board on the right where rows, arrows, and notes appear in sequence with the narration. Primary action beneath the statement.
+FORM: Study Hall projection, grounded candidate 3; seed key 21d3ba66.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+-->
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-fill"></span></div>
+<header class="nav shell">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Sketchloop</a>
+  <nav aria-label="Main navigation">
+    <a href="#how">How it works</a>
+    <a href="#why">Why it works</a>
+    <a href="#downloads">Download</a>
+  </nav>
+</header>
+<main id="top">
+  <div class="hero-wrap">
     <section class="hero shell" aria-labelledby="hero-title">
-      <div class="pitch">
-        <p class="eyebrow"><span></span> THE VOICE-FIRST WHITEBOARD TUTOR</p>
-        <h1 id="hero-title">Get unstuck.<br><em>Watch it click.</em></h1>
-        <p class="intro">Ask a question. Sketchloop talks you through the answer and draws the reasoning one step at a time.</p>
-        <a class="button" href="#downloads">Get Sketchloop <span aria-hidden="true">↓</span></a>
+      <div class="hero-copy">
+        <h1 id="hero-title">Ask anything.<br><span>Watch it click.</span></h1>
+        <p class="lede">A voice-first tutor for every subject. It calculates first, then draws the reasoning — one step at a time.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#downloads">Get Sketchloop <span aria-hidden="true">↓</span></a>
+          <span class="hint">Windows · Ubuntu / Debian · Fedora</span>
+        </div>
       </div>
-      <figure class="demo">
-        <figcaption><span><i></i> MINI LESSON</span><span>01 / LINEAR ALGEBRA</span></figcaption>
-        <div class="paper">
-          <svg id="example" viewBox="0 0 520 335" role="img" aria-labelledby="diagram-title diagram-desc">
-            <title id="diagram-title">An eigenvector stays on its line</title>
-            <desc id="diagram-desc">The matrix sends (1, 1) to (3, 3). The output arrow is three times as long and lies on the same diagonal.</desc>
+      <section class="stage" role="group" aria-label="Animated whiteboard lesson">
+        <div class="stage-head">
+          <span class="course" id="course">MATH · EIGENVECTORS</span>
+          <span class="lesson-progress" aria-hidden="true"><span id="lesson-fill"></span></span>
+          <button type="button" id="replay">Replay explanation</button>
+        </div>
+        <div class="board" id="board">
+          <svg viewBox="0 0 640 430" role="img" aria-labelledby="lesson-title lesson-desc">
+            <title id="lesson-title">Sketchloop draws an eigenvector explanation</title>
+            <desc id="lesson-desc">The first row and second row are calculated, then the input and output arrows are drawn on the same diagonal.</desc>
             <defs>
-              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d5cde2"/></pattern>
+              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e6def0" stroke-width="1"/></pattern>
             </defs>
-            <rect width="520" height="335" fill="url(#dots)"/>
-            <text x="25" y="44" class="board-title">What stays on its line?</text>
-            <path d="M26 53 Q153 58 335 50" stroke="#45beaa" class="draw underline" pathLength="1"/>
-            <path d="M36 261H290 M72 292V79 M72 261L251 82" fill="none" stroke="#b2a4c0" stroke-width="2" stroke-dasharray="5 6"/>
-            <g stroke="#138071" class="draw output">
-              <path pathLength="1" d="M72 261L226 107 M202 112L226 107L221 131"/>
-            </g>
-            <g stroke="#6b37c6" class="draw input">
-              <path pathLength="1" d="M72 261L123 210 M106 213L123 210L120 226"/>
-            </g>
-            <g class="ink-note">
-              <text x="240" y="104" fill="#12685c">(3, 3)</text>
-              <text x="130" y="228" fill="#5e2bab">(1, 1)</text>
-            </g>
-            <g class="equation">
-              <text x="290" y="176">A(1, 1) = (3, 3)</text>
-              <text x="290" y="211">= 3 × (1, 1)</text>
-              <path d="M278 268 Q315 251 340 232" stroke="#138071" class="draw" pathLength="1"/>
-              <text x="290" y="291" fill="#12685c">Same line. 3× longer.</text>
-            </g>
+            <rect width="640" height="430" fill="#fdfaff"/>
+            <rect width="640" height="430" fill="url(#grid)" opacity=".45"/>
+            <g class="board-ink" id="scene"></g>
           </svg>
         </div>
-        <div class="demo-footer"><span>FROM CALCULATION TO PICTURE</span><button type="button" id="replay" hidden>↻ Replay drawing</button></div>
-      </figure>
+        <div class="stage-caption">
+          <span class="voice" id="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="caption" aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </section>
     </section>
-    <section class="downloads shell" id="downloads" aria-labelledby="download-title">
-      <p class="eyebrow"><span></span> DESKTOP DOWNLOADS / 64-BIT</p>
-      <h2 id="download-title">Make it yours.</h2>
-      <div class="packages">
-        <article><span class="format">.EXE</span><h3>Windows</h3><p>Run the installer, then open Sketchloop from the Start menu.</p><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-windows-x64.exe">Download installer <span aria-hidden="true">↘</span></a></article>
-        <article><span class="format">.DEB</span><h3>Ubuntu &amp; Debian</h3><p>For Ubuntu 22.04+ and Debian 12+. Install with APT.</p><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.deb">Download .deb <span aria-hidden="true">↘</span></a></article>
-        <article><span class="format">.RPM</span><h3>Fedora</h3><p>For Fedora and compatible Linux distributions. Install with DNF.</p><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.rpm">Download .rpm <span aria-hidden="true">↘</span></a></article>
+  </div>
+  <section class="subjects shell" aria-label="Subjects Sketchloop teaches">
+    <span class="subject-label">ONE TUTOR, MANY SUBJECTS</span>
+    <div class="subject-track" id="subject-track">
+      <button type="button" data-subject="math" aria-pressed="true">Mathematics</button>
+      <button type="button" data-subject="physics" aria-pressed="false">Physics</button>
+      <button type="button" data-subject="chemistry" aria-pressed="false">Chemistry</button>
+      <button type="button" data-subject="biology" aria-pressed="false">Biology</button>
+      <button type="button" data-subject="exam" aria-pressed="false">Exam prep</button>
+    </div>
+  </section>
+  <section class="section shell" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <p class="section-lede">Three moves, no setup ceremony.</p>
+    <ol class="steps">
+      <li><span class="step-no">1</span><h3>Ask out loud</h3><p>Describe the problem or add your notes. Sketchloop listens like a tutor sitting beside you.</p></li>
+      <li><span class="step-no">2</span><h3>Watch the board fill</h3><p>It works the problem before it teaches it. Every row, arrow, and label appears with the explanation it belongs to.</p></li>
+      <li><span class="step-no">3</span><h3>Get checked, not graded</h3><p>Answer a quick check in your own words. A mistake is marked on the board, then a similar problem is offered for retry.</p></li>
+    </ol>
+  </section>
+  <section class="section shell why" id="why" aria-labelledby="why-title">
+    <h2 id="why-title">Why it works</h2>
+    <p class="section-lede">A text answer collapses the reasoning into a paragraph. Sketchloop keeps the thinking visible.</p>
+    <div class="compare">
+      <div class="old-way">
+        <span class="compare-label">TEXT-ONLY ANSWER</span>
+        <p>“The eigenvector is (1,1) because the matrix scales it.”</p>
+        <p class="muted">You still have to imagine the calculation, the direction, and why the other vector fails.</p>
       </div>
-      <details>
-        <summary>Linux install commands and portable archive</summary>
-        <p>Ubuntu or Debian: <code>sudo apt install ./sketchloop-linux-x64.deb</code></p>
-        <p>Fedora: <code>sudo dnf install ./sketchloop-linux-x64.rpm</code></p>
-        <p>After installation, run <code>sketchloop</code> in a terminal. You can also <a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.tar.gz">download the portable Linux archive</a>, extract it, and run <code>./Start-Sketchloop.sh</code>.</p>
-      </details>
-      <p class="setup">Once running, open <a href="http://127.0.0.1:3131/">127.0.0.1:3131</a> in your browser. Try sample lessons without an API key; generated lessons use a provider configured with the included <code>.env.example</code>.</p>
-    </section>
-  </main>
-  <footer class="shell footer"><a class="brand" href="./"><span aria-hidden="true">✳</span> Sketchloop</a><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases">Release notes ↗</a></footer>
+      <div class="new-way">
+        <span class="compare-label">SKETCHLOOP BOARD</span>
+        <p><strong>Seen:</strong> each row computed, then the input arrow and its image on the same line — drawn as the tutor speaks.</p>
+        <p><strong>Checked:</strong> the wrong answer is marked where it leaves the line, then a similar vector is offered for retry.</p>
+      </div>
+    </div>
+  </section>
+  <section class="downloads shell" id="downloads" aria-labelledby="download-title">
+    <h2 id="download-title">Get it on your machine.</h2>
+    <p class="section-lede">Sketchloop runs locally and opens in your browser at <code>127.0.0.1:3131</code>. Sample lessons work without a key.</p>
+    <div class="download-list">
+      <a class="download" href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-windows-x64.exe"><span class="platform">Windows</span><span class="file">.exe installer</span><span class="action">Download ↘</span></a>
+      <a class="download" href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.deb"><span class="platform">Ubuntu / Debian</span><span class="file">.deb package</span><span class="action">Download ↘</span></a>
+      <a class="download" href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.rpm"><span class="platform">Fedora</span><span class="file">.rpm package</span><span class="action">Download ↘</span></a>
+    </div>
+    <details>
+      <summary>Install commands, voice setup, and portable archive</summary>
+      <p>Debian/Ubuntu: <code>sudo apt install ./sketchloop-linux-x64.deb</code> · Fedora: <code>sudo dnf install ./sketchloop-linux-x64.rpm</code> · then run <code>sketchloop</code>.</p>
+      <p>You can also download the <a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.tar.gz">portable Linux archive</a>, extract it, and run <code>./Start-Sketchloop.sh</code>.</p>
+      <p>Generated lessons need a provider configured with the included <code>.env.example</code>. Spoken tutoring uses ElevenLabs when <code>ELEVENLABS_API_KEY</code> is configured; otherwise the app falls back to your browser’s speech support where available. No credentials are bundled.</p>
+    </details>
+  </section>
+</main>
+<footer class="shell footer"><span>Sketchloop — make the reasoning visible.</span><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop">Source ↗</a></footer>
 </body>
 </html>
