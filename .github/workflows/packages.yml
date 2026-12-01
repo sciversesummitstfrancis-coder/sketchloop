@@ -51,6 +51,7 @@ jobs:
               rpm2cpio "$package" | (cd "$root" && cpio --extract --make-directories --quiet)
             fi
             test -x "$root/usr/bin/sketchloop"
+            grep -q -- '--app=' "$root/usr/bin/sketchloop"
             test -x "$root/opt/sketchloop/Start-Sketchloop.sh"
             test -f "$root/usr/share/applications/org.sketchloop.Sketchloop.desktop"
             test -f "$root/usr/share/metainfo/org.sketchloop.Sketchloop.metainfo.xml"
