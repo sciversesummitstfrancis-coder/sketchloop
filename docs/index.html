@@ -3,38 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171126">
   <meta name="description" content="Download Sketchloop, a voice-first whiteboard tutor for Windows and Linux.">
-  <title>Download Sketchloop</title>
-  <style>
-    body { margin: 0; background: #f8f6ff; color: #221831; font: 1.05rem/1.6 system-ui, sans-serif; }
-    main { max-width: 46rem; margin: auto; padding: 3rem 1.5rem; }
-    header { border-bottom: 4px solid #128273; padding-bottom: 1rem; }
-    h1 { color: #5423a9; font-size: clamp(2rem, 7vw, 3.5rem); margin: 0; }
-    section { margin-block: 2rem; }
-    a { color: #5423a9; }
-    .download { display: inline-block; padding: .55rem 1rem; border-radius: .5rem; background: #5423a9; color: white; font-weight: bold; }
-    code { overflow-wrap: anywhere; }
-  </style>
+  <title>Sketchloop — Watch it click</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="demo.js" defer></script>
 </head>
 <body>
+  <header class="nav shell">
+    <a class="brand" href="./"><span aria-hidden="true">✳</span> Sketchloop</a>
+    <nav aria-label="Main navigation">
+      <a href="https://github.com/sciversesummitstfrancis-coder/sketchloop">GitHub ↗</a>
+      <a href="#downloads">Downloads ↓</a>
+    </nav>
+  </header>
   <main>
-    <header>
-      <h1>Download Sketchloop</h1>
-      <p>A voice-first tutor that works through problems on a whiteboard.</p>
-    </header>
-    <section>
-      <h2>Windows (x64)</h2>
-      <a class="download" href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-windows-x64.exe">Download Windows installer (.exe)</a>
-      <p>Run the installer, then open Sketchloop from the Start menu.</p>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="pitch">
+        <p class="eyebrow"><span></span> THE VOICE-FIRST WHITEBOARD TUTOR</p>
+        <h1 id="hero-title">Get unstuck.<br><em>Watch it click.</em></h1>
+        <p class="intro">Ask a question. Sketchloop talks you through the answer and draws the reasoning one step at a time.</p>
+        <a class="button" href="#downloads">Get Sketchloop <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="demo">
+        <figcaption><span><i></i> MINI LESSON</span><span>01 / LINEAR ALGEBRA</span></figcaption>
+        <div class="paper">
+          <svg id="example" viewBox="0 0 520 335" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">An eigenvector stays on its line</title>
+            <desc id="diagram-desc">The matrix sends (1, 1) to (3, 3). The output arrow is three times as long and lies on the same diagonal.</desc>
+            <defs>
+              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d5cde2"/></pattern>
+            </defs>
+            <rect width="520" height="335" fill="url(#dots)"/>
+            <text x="25" y="44" class="board-title">What stays on its line?</text>
+            <path d="M26 53 Q153 58 335 50" stroke="#45beaa" class="draw underline" pathLength="1"/>
+            <path d="M36 261H290 M72 292V79 M72 261L251 82" fill="none" stroke="#b2a4c0" stroke-width="2" stroke-dasharray="5 6"/>
+            <g stroke="#138071" class="draw output">
+              <path pathLength="1" d="M72 261L226 107 M202 112L226 107L221 131"/>
+            </g>
+            <g stroke="#6b37c6" class="draw input">
+              <path pathLength="1" d="M72 261L123 210 M106 213L123 210L120 226"/>
+            </g>
+            <g class="ink-note">
+              <text x="240" y="104" fill="#12685c">(3, 3)</text>
+              <text x="130" y="228" fill="#5e2bab">(1, 1)</text>
+            </g>
+            <g class="equation">
+              <text x="290" y="176">A(1, 1) = (3, 3)</text>
+              <text x="290" y="211">= 3 × (1, 1)</text>
+              <path d="M278 268 Q315 251 340 232" stroke="#138071" class="draw" pathLength="1"/>
+              <text x="290" y="291" fill="#12685c">Same line. 3× longer.</text>
+            </g>
+          </svg>
+        </div>
+        <div class="demo-footer"><span>FROM CALCULATION TO PICTURE</span><button type="button" id="replay" hidden>↻ Replay drawing</button></div>
+      </figure>
     </section>
-    <section>
-      <h2>Linux (x86-64)</h2>
-      <a class="download" href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.tar.gz">Download for Linux</a>
-      <p>Extract the archive and run <code>./Start-Sketchloop.sh</code> from the Sketchloop folder.</p>
+    <section class="downloads shell" id="downloads" aria-labelledby="download-title">
+      <p class="eyebrow"><span></span> DESKTOP DOWNLOADS / 64-BIT</p>
+      <h2 id="download-title">Make it yours.</h2>
+      <div class="packages">
+        <article><span class="format">.EXE</span><h3>Windows</h3><p>Run the installer, then open Sketchloop from the Start menu.</p><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-windows-x64.exe">Download installer <span aria-hidden="true">↘</span></a></article>
+        <article><span class="format">.DEB</span><h3>Ubuntu &amp; Debian</h3><p>For Ubuntu 22.04+ and Debian 12+. Install with APT.</p><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.deb">Download .deb <span aria-hidden="true">↘</span></a></article>
+        <article><span class="format">.RPM</span><h3>Fedora</h3><p>For Fedora and compatible Linux distributions. Install with DNF.</p><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.rpm">Download .rpm <span aria-hidden="true">↘</span></a></article>
+      </div>
+      <details>
+        <summary>Linux install commands and portable archive</summary>
+        <p>Ubuntu or Debian: <code>sudo apt install ./sketchloop-linux-x64.deb</code></p>
+        <p>Fedora: <code>sudo dnf install ./sketchloop-linux-x64.rpm</code></p>
+        <p>After installation, run <code>sketchloop</code> in a terminal. You can also <a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.tar.gz">download the portable Linux archive</a>, extract it, and run <code>./Start-Sketchloop.sh</code>.</p>
+      </details>
+      <p class="setup">Once running, open <a href="http://127.0.0.1:3131/">127.0.0.1:3131</a> in your browser. Try sample lessons without an API key; generated lessons use a provider configured with the included <code>.env.example</code>.</p>
     </section>
-    <p>Once Sketchloop starts, visit <a href="http://127.0.0.1:3131/">http://127.0.0.1:3131/</a> in your browser.</p>
-    <p>Sample lessons work without an API key. For generated lessons, configure your provider using the included <code>.env.example</code>.</p>
-    <p><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop">Source code</a> · <a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases">Release notes</a></p>
   </main>
+  <footer class="shell footer"><a class="brand" href="./"><span aria-hidden="true">✳</span> Sketchloop</a><a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases">Release notes ↗</a></footer>
 </body>
 </html>
