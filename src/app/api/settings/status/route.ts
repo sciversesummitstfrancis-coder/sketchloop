@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server'
+import { getProvider } from '@/lib/ai'
+import { ollamaModel } from '@/lib/ai/ollama'
 
 export const runtime = 'nodejs'
 
@@ -8,9 +10,10 @@ function configured(name: string): boolean {
 }
 
 export async function GET() {
+  const provider = getProvider().name
   return NextResponse.json({
-    tutor: configured('NVIDIA_API_KEY') || configured('OPENAI_API_KEY') || configured('ANTHROPIC_API_KEY')
-      || configured('GEMINI_API_KEY') || configured('VERCEL_API_KEY'),
+    tutor: provider !== 'mock' && provider !== 'ollama',
+    localModel: provider === 'ollama' && Boolean(await ollamaModel()),
     elevenlabs: configured('ELEVENLABS_API_KEY'),
     googleImages: configured('GOOGLE_API_KEY') && configured('GOOGLE_CSE_ID'),
   })

@@ -18,7 +18,7 @@ export default function SettingsPage() {
       <section className="panel-body" style={{ marginTop: 16 }}>
         <h3>Connected services</h3>
         <ul>
-          <li>AI tutor: {status.tutor ? 'Connected' : 'Not configured'}</li>
+          <li>AI tutor: {status.localModel ? 'Local model ready' : status.tutor ? 'Cloud provider configured' : 'Sample mode — install Ollama and run ollama pull qwen2.5:3b for generated lessons'}</li>
           <li>ElevenLabs voice: {status.elevenlabs ? 'Connected' : 'Not configured — browser voice fallback is available'}</li>
           <li>Google image search: {status.googleImages ? 'Connected' : 'Not configured'}</li>
         </ul>

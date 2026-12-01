@@ -115,7 +115,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <summary>Install commands, voice setup, and portable archive</summary>
       <p>Debian/Ubuntu: <code>sudo apt install ./sketchloop-linux-x64.deb</code> · Fedora: <code>sudo dnf install ./sketchloop-linux-x64.rpm</code> · then run <code>sketchloop</code>.</p>
       <p>You can also download the <a href="https://github.com/sciversesummitstfrancis-coder/sketchloop/releases/latest/download/sketchloop-linux-x64.tar.gz">portable Linux archive</a>, extract it, and run <code>./Start-Sketchloop.sh</code>.</p>
-      <p>Generated lessons need a provider configured with the included <code>.env.example</code>. Spoken tutoring uses ElevenLabs when <code>ELEVENLABS_API_KEY</code> is configured; otherwise the app falls back to your browser’s speech support where available. No credentials are bundled.</p>
+      <p>For generated lessons without API keys, <a href="https://ollama.com/download">install Ollama</a>, keep it running, and download a model once with <code>ollama pull qwen2.5:3b</code>. Sketchloop detects it automatically. Voice uses browser speech support where available.</p>
     </details>
   </section>
 </main>

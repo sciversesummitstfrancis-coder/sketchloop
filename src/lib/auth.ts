@@ -87,6 +87,7 @@ export function isSameOrigin(request: NextRequest): boolean {
   try {
     const from = new URL(origin)
     const to = new URL(request.url)
+    if (from.protocol !== to.protocol) return false
     if (from.port !== to.port) return false
     if (from.host === to.host) return true
     // The packaged app is opened as 127.0.0.1 while Next may normalise the

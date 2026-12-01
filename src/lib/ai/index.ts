@@ -2,6 +2,7 @@ import { anthropicProvider } from './anthropic'
 import { geminiProvider } from './gemini'
 import { mockProvider } from './mock'
 import { nvidiaProvider } from './nvidia'
+import { ollamaProvider } from './ollama'
 import { openAIProvider } from './openai'
 import { vercelProvider } from './vercel'
 import type { AIProvider, TutorRequest, TutorTurn } from './types'
@@ -15,7 +16,9 @@ const FAST_NVIDIA_MODEL = 'nvidia/nemotron-3.5-bolt-e4b'
 const DEEP_NVIDIA_MODEL = FAST_NVIDIA_MODEL
 
 export function getProvider(request?: TutorRequest): AIProvider {
-  const choice = (process.env.AI_PROVIDER || 'mock').toLowerCase()
+  // Default to a free local model. If Ollama is absent, the provider falls
+  // back to scripted lessons, so no key is ever required.
+  const choice = (process.env.AI_PROVIDER || 'ollama').toLowerCase()
   const depth = request?.depth ?? 'fast'
 
   let model: string | undefined
@@ -57,6 +60,8 @@ export function getProvider(request?: TutorRequest): AIProvider {
       model!,
       process.env.NVIDIA_BASE_URL || 'https://integrate.api.nvidia.com/v1',
     )
+  } else if (choice === 'ollama' || choice === 'local') {
+    provider = ollamaProvider()
   } else {
     provider = mockProvider
   }
@@ -93,7 +98,7 @@ export async function generateWithScene(request: TutorRequest): Promise<TutorTur
   }
   const provider = getProvider(request)
   const first = await provider.generate(request)
-  if (!first.usedFallback || (provider.name.startsWith('nvidia:') && request.depth !== 'deep')) return first
+  if (!first.usedFallback || provider.name === 'ollama' || (provider.name.startsWith('nvidia:') && request.depth !== 'deep')) return first
   try {
     const second = await provider.generate(request)
     return second.usedFallback || !second.scene ? first : second
